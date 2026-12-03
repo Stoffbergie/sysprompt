@@ -1,7 +1,7 @@
 {
-  "short_name": "Zap",
-  "name": "Project Zap",
-  "description": "Modern task management with real-time sync",
+  "short_name": "sysprompt",
+  "name": "sysprompt",
+  "description": "Prompt engineering workspace for tuning, testing, and deploying system prompts.",
   "icons": [
     {
       "src": "favicon.ico",
