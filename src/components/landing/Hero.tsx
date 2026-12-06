@@ -12,7 +12,7 @@ export function Hero() {
 				<div className="mx-auto max-w-3xl text-center">
 					{/* Badge */}
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
+						initial={false}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.5 }}
 						className="mb-6 inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1.5"
@@ -24,7 +24,7 @@ export function Hero() {
 
 					{/* Heading */}
 					<motion.h1
-						initial={{ opacity: 0, y: 20 }}
+						initial={false}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.5, delay: 0.1 }}
 						className="mb-6 text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
@@ -35,7 +35,7 @@ export function Hero() {
 
 					{/* Description */}
 					<motion.p
-						initial={{ opacity: 0, y: 20 }}
+						initial={false}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.5, delay: 0.2 }}
 						className="mb-10 text-lg text-muted-foreground leading-relaxed"
@@ -53,7 +53,7 @@ export function Hero() {
 
 					{/* CTA Buttons */}
 					<motion.div
-						initial={{ opacity: 0, y: 20 }}
+						initial={false}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.5, delay: 0.3 }}
 						className="flex flex-wrap items-center justify-center gap-4"
