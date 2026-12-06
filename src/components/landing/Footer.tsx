@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Github, Heart, Mail, Twitter } from "lucide-react";
+import { Heart, Mail } from "lucide-react";
+import { Github, Twitter } from "./brand-icons";
 import { LogoBrand } from "./Logo";
 
 const footerLinks = {

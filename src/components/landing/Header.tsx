@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Github, LayoutDashboard, Menu, X } from "lucide-react";
+import { LayoutDashboard, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAppAuth } from "@/shared";
+import { Github } from "./brand-icons";
 import { LogoBrand } from "./Logo";
 
 const navLinks = [

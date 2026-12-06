@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
 import { useAppAuth } from "@/shared";
+import { Github } from "./brand-icons";
 import { DashboardPreview } from "./DashboardPreview";
 
 export function Hero() {
