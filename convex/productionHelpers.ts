@@ -20,7 +20,7 @@ export const getPromptByApiKey = internalQuery({
 			.withIndex("by_apiKey", (q) => q.eq("apiKey", args.apiKey))
 			.first();
 
-		if (!prompt || !prompt.currentVersionId) return null;
+		if (!prompt?.currentVersionId) return null;
 
 		const version = await ctx.db.get(prompt.currentVersionId);
 		if (!version) return null;

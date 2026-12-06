@@ -143,7 +143,7 @@ export const getStreamContext = query({
 	),
 	handler: async (ctx, args) => {
 		const stream = await ctx.db.get(args.streamId);
-		if (!stream || !stream.promptId || !stream.question) {
+		if (!stream?.promptId || !stream.question) {
 			return null;
 		}
 		return {

@@ -300,7 +300,7 @@ export const updateStarterPrompt = internalMutation({
 	returns: v.null(),
 	handler: async (ctx, args) => {
 		const prompt = await ctx.db.get(args.promptId);
-		if (!prompt || !prompt.currentVersionId) return null;
+		if (!prompt?.currentVersionId) return null;
 
 		await ctx.db.patch(prompt.currentVersionId, {
 			promptText: args.promptText,
