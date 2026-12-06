@@ -353,7 +353,6 @@ import { useAuth } from "@workos-inc/authkit-react";
 - **Layout**: Card, Tabs, Separator, ScrollArea, Collapsible
 - **Feedback**: Badge, Progress, Skeleton, Tooltip, toast (sonner)
 - **Overlays**: Dialog, Sheet, DropdownMenu, AlertDialog
-- **Data**: DataTable, ServerDataTable
 
 ## Anti-Patterns
 | Don't | Do |
