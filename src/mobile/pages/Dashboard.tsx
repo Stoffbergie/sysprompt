@@ -32,7 +32,7 @@ export function DashboardPage() {
 				</h2>
 				<div className="space-y-2">
 					<Link
-						to="/flow"
+						to="/prompts"
 						className="flex items-center justify-between rounded-lg border bg-card p-4 transition-colors active:bg-accent/50"
 					>
 						<div className="flex items-center gap-3">
