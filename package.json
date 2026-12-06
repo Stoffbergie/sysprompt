@@ -58,7 +58,7 @@
     "cmdk": "^1.1.1",
     "convex": "^1.51.1",
     "date-fns": "^4.4.0",
-    "framer-motion": "^12.43.0",
+    "framer-motion": "^15.0.1",
     "lucide-react": "^1.88.0",
     "nitro": "^3.0.261103-rc",
     "nuqs": "^2.10.3",
