@@ -9,6 +9,12 @@ import { defineConfig } from "vite";
 const config = defineConfig({
 	resolve: {
 		tsconfigPaths: true,
+		alias: [
+			{
+				find: /^lucide-react$/,
+				replacement: "lucide-react/dist/esm/lucide-react.mjs",
+			},
+		],
 	},
 	plugins: [
 		devtools(),
