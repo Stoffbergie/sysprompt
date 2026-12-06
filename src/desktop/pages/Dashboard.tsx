@@ -33,7 +33,7 @@ export function DashboardPage() {
 						title="Start Tuning"
 						description="React to outputs and build your prompt through preference discovery."
 						icon={Sparkles}
-						href="/flow"
+						href="/prompts"
 						buttonText="Enter Flow Mode"
 					/>
 
