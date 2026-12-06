@@ -2,13 +2,13 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Project Zap, please report it responsibly.
+If you discover a security vulnerability in SysPrompt, please report it responsibly.
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
 Instead, please email the maintainer directly or use GitHub's private vulnerability reporting feature:
 
-1. Go to the [Security tab](https://github.com/Stoffberg/project-zap/security)
+1. Go to the [Security tab](https://github.com/Stoffbergie/sysprompt/security)
 2. Click "Report a vulnerability"
 3. Provide details about the vulnerability
 
