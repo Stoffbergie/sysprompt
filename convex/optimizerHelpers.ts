@@ -26,7 +26,7 @@ export const getPromptState = internalQuery({
 	),
 	handler: async (ctx, args) => {
 		const prompt = await ctx.db.get(args.promptId);
-		if (!prompt || !prompt.currentVersionId) return null;
+		if (!prompt?.currentVersionId) return null;
 
 		const version = await ctx.db.get(prompt.currentVersionId);
 		if (!version) return null;

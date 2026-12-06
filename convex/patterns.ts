@@ -155,7 +155,7 @@ export const applyFix = action({
 			},
 		);
 
-		if (!pattern || !pattern.suggestedFix) return null;
+		if (!pattern?.suggestedFix) return null;
 
 		const versionId = await ctx.runAction(internal.patterns.applyFixInternal, {
 			promptId: pattern.promptId,

@@ -123,7 +123,7 @@ export const getPromptText = internalQuery({
 	returns: v.string(),
 	handler: async (ctx, args) => {
 		const prompt = await ctx.db.get(args.promptId);
-		if (!prompt || !prompt.currentVersionId) return "";
+		if (!prompt?.currentVersionId) return "";
 		const version = await ctx.db.get(prompt.currentVersionId);
 		return version?.promptText ?? "";
 	},
