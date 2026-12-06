@@ -120,8 +120,10 @@ export function PromptsPage() {
 						>
 							<Card className="hover:border-primary/50 transition-colors cursor-pointer h-full">
 								<CardHeader>
-									<div className="flex justify-between items-start">
-										<CardTitle className="text-lg">{prompt.name}</CardTitle>
+									<div className="flex justify-between items-start gap-2 min-w-0">
+										<CardTitle className="text-lg min-w-0 break-words">
+											{prompt.name}
+										</CardTitle>
 										{getStatusBadge(prompt.deploymentStatus)}
 									</div>
 									<CardDescription className="flex items-center gap-1 text-xs">

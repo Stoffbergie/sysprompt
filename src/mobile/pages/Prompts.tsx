@@ -104,8 +104,9 @@ export function PromptsPage() {
 							key={prompt._id}
 							to="/prompts/$promptId"
 							params={{ promptId: prompt._id }}
+							className="block"
 						>
-							<Card className="active:bg-muted/50">
+							<Card className="py-0 active:bg-muted/50">
 								<CardContent className="p-4 flex items-center justify-between">
 									<div className="flex-1 min-w-0">
 										<div className="flex items-center gap-2 mb-1">
