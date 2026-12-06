@@ -30,7 +30,7 @@ code {
   --secondary: oklch(0.96 0.003 285);
   --secondary-foreground: oklch(0.24 0.005 285);
   --muted: oklch(0.96 0.003 285);
-  --muted-foreground: oklch(0.55 0.01 285);
+  --muted-foreground: oklch(0.53 0.01 285);
   --accent: oklch(0.96 0.003 285);
   --accent-foreground: oklch(0.24 0.005 285);
   --destructive: oklch(0.55 0.15 25);
