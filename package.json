@@ -51,7 +51,6 @@
     "@tanstack/react-router": "^1.171.0",
     "@tanstack/react-router-devtools": "^1.167.5",
     "@tanstack/react-start": "^1.170.1",
-    "@tanstack/react-table": "^8.21.3",
     "@workos/authkit-tanstack-react-start": "^0.12.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

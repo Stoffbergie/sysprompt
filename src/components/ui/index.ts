@@ -57,21 +57,6 @@ export {
 	CommandSeparator,
 	CommandShortcut,
 } from "./command";
-// Data Display
-export {
-	DataTable,
-	DataTableColumnHeader,
-	DataTablePagination,
-	DataTableToolbar,
-	Table,
-	TableBody,
-	TableCaption,
-	TableCell,
-	TableFooter,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "./data-table";
 export {
 	DatePicker,
 	DatePickerWithPresets,
@@ -150,7 +135,6 @@ export {
 	SelectValue,
 } from "./select";
 export { Separator } from "./separator";
-export { ServerDataTable } from "./server-data-table";
 export {
 	Sheet,
 	SheetClose,
