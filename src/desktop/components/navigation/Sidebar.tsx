@@ -59,7 +59,7 @@ export function Sidebar({ collapsed }: SidebarProps) {
 					)}
 				>
 					<Logo className="h-7 w-7" />
-					{!collapsed && <span className="text-foreground">Project Zap</span>}
+					{!collapsed && <span className="text-foreground">SysPrompt</span>}
 				</Link>
 			</div>
 

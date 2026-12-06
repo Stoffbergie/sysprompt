@@ -104,7 +104,7 @@ export function Footer() {
 					className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row"
 				>
 					<p className="text-sm text-muted-foreground">
-						&copy; {new Date().getFullYear()} Project Zap. All rights reserved.
+						&copy; {new Date().getFullYear()} SysPrompt. All rights reserved.
 					</p>
 
 					<div className="flex items-center gap-1 text-sm text-muted-foreground">

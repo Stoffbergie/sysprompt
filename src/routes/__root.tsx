@@ -58,11 +58,12 @@ export const Route = createRootRoute({
 				content: "width=device-width, initial-scale=1, viewport-fit=cover",
 			},
 			{
-				title: "Project Zap",
+				title: "SysPrompt",
 			},
 			{
 				name: "description",
-				content: "Modern task management with real-time sync",
+				content:
+					"Prompt engineering workspace for tuning, testing, and deploying system prompts.",
 			},
 			// PWA meta tags
 			{
@@ -75,7 +76,7 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "apple-mobile-web-app-title",
-				content: "Zap",
+				content: "SysPrompt",
 			},
 			{
 				name: "mobile-web-app-capable",
