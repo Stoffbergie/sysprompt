@@ -6,6 +6,11 @@ import { cn } from "@/lib/utils";
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
+function CalendarChevron({ orientation }: { orientation?: string }) {
+	const Icon = orientation === "left" ? ChevronLeft : ChevronRight;
+	return <Icon className="h-4 w-4" />;
+}
+
 function Calendar({
 	className,
 	classNames,
@@ -61,10 +66,7 @@ function Calendar({
 				...classNames,
 			}}
 			components={{
-				Chevron: ({ orientation }) => {
-					const Icon = orientation === "left" ? ChevronLeft : ChevronRight;
-					return <Icon className="h-4 w-4" />;
-				},
+				Chevron: CalendarChevron,
 			}}
 			{...props}
 		/>
