@@ -17,7 +17,7 @@ const footerLinks = {
 		{ label: "Changelog", href: "#" },
 	],
 	community: [
-		{ label: "GitHub", href: "https://github.com/Stoffberg/project-zap" },
+		{ label: "GitHub", href: "https://github.com/Stoffbergie/sysprompt" },
 		{ label: "Discord", href: "#" },
 		{ label: "Twitter", href: "#" },
 		{ label: "Blog", href: "#" },
@@ -27,7 +27,7 @@ const footerLinks = {
 const socialLinks = [
 	{
 		icon: Github,
-		href: "https://github.com/Stoffberg/project-zap",
+		href: "https://github.com/Stoffbergie/sysprompt",
 		label: "GitHub",
 	},
 	{ icon: Twitter, href: "#", label: "Twitter" },

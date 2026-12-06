@@ -1,4 +1,4 @@
-# Contributing to Project Zap
+# Contributing to SysPrompt
 
 Thanks for your interest in contributing! This document outlines how to get started.
 
@@ -6,8 +6,8 @@ Thanks for your interest in contributing! This document outlines how to get star
 
 ```bash
 # Clone the repo
-git clone https://github.com/Stoffberg/project-zap.git
-cd project-zap
+git clone https://github.com/Stoffbergie/sysprompt.git
+cd sysprompt
 
 # Install dependencies
 bun install
@@ -57,9 +57,9 @@ Keep commit messages clear and concise:
 
 ## Reporting Issues
 
-- Use the [bug report template](https://github.com/Stoffberg/project-zap/issues/new?template=bug_report.md) for bugs
-- Use the [feature request template](https://github.com/Stoffberg/project-zap/issues/new?template=feature_request.md) for ideas
+- Use the [bug report template](https://github.com/Stoffbergie/sysprompt/issues/new?template=bug_report.md) for bugs
+- Use the [feature request template](https://github.com/Stoffbergie/sysprompt/issues/new?template=feature_request.md) for ideas
 
 ## Questions?
 
-Open a [discussion](https://github.com/Stoffberg/project-zap/discussions) or issue if you need help.
+Open an [issue](https://github.com/Stoffbergie/sysprompt/issues) if you need help.
