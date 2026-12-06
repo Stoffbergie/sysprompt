@@ -1,4 +1,4 @@
-# Project Zap
+# SysPrompt
 
 > **Stack**: TanStack Start + Convex + WorkOS + shadcn/ui + nuqs
 > **Package Manager**: bun (NOT npm/yarn/pnpm)
@@ -29,17 +29,17 @@ src/
 │   └── _app/*.tsx      # Protected routes (switch mobile/desktop)
 │
 ├── shared/             # Shared code (both products)
-│   ├── hooks/          # Data hooks: useTodos, useCurrentUser, useMobile
-│   └── lib/            # Utilities: withPlatform, cn
+│   ├── hooks/          # Data hooks: usePrompts, useCurrentUser, useMobile
+│   └── lib/            # Utilities: cn
 │
 ├── desktop/            # Desktop product
 │   ├── layouts/        # AppShell (sidebar navigation)
-│   ├── pages/          # Dashboard, Todos, Settings
+│   ├── pages/          # Dashboard, Prompts, Tuning
 │   └── components/     # Desktop-specific components
 │
 ├── mobile/             # Mobile product
 │   ├── layouts/        # AppShell (bottom navigation)
-│   ├── pages/          # Dashboard, Todos, Settings
+│   ├── pages/          # Dashboard, Prompts, Tuning
 │   └── components/     # Touch-optimized components
 │
 └── components/
@@ -72,11 +72,11 @@ function DashboardPage() {
 
 2. **Hook as Controller** - Shared hooks contain all data logic:
 ```tsx
-// In mobile/pages/Todos.tsx or desktop/pages/Todos.tsx
-import { useTodos } from "@/shared";
+// In mobile/pages/Prompts.tsx or desktop/pages/Prompts.tsx
+import { usePrompts } from "@/shared";
 
-function TodosPage() {
-  const { todos, toggleTodo, addTodo, filter, setFilter } = useTodos();
+function PromptsPage() {
+  const { prompts, isLoading, createPrompt, removePrompt } = usePrompts();
   // Pure view - no data fetching, just render
 }
 ```
@@ -84,13 +84,13 @@ function TodosPage() {
 3. **No platform detection in pages** - Mobile and desktop pages are pure views:
 ```tsx
 // WRONG - platform detection inside page
-function TodosPage() {
+function PromptsPage() {
   const isMobile = useMobile();  // ❌ Never do this in pages
   return isMobile ? <MobileUI /> : <DesktopUI />;
 }
 
 // CORRECT - page is pure view, selected by route
-function MobileTodosPage() {
+function MobilePromptsPage() {
   return <TouchOptimizedUI />;  // ✅ Just render mobile UI
 }
 ```
@@ -98,14 +98,14 @@ function MobileTodosPage() {
 ### Import Patterns
 ```tsx
 // Shared hooks and utilities
-import { useTodos, useCurrentUser, useMobile } from "@/shared";
+import { usePrompts, useCurrentUser, useMobile } from "@/shared";
 
 // Desktop components
-import { DashboardPage, TodosPage } from "@/desktop";
+import { DashboardPage, PromptsPage } from "@/desktop";
 import { AppShell } from "@/desktop/layouts";
 
 // Mobile components
-import { DashboardPage, TodosPage } from "@/mobile";
+import { DashboardPage, PromptsPage } from "@/mobile";
 import { AppShell } from "@/mobile/layouts";
 ```
 
@@ -260,13 +260,21 @@ navigate({ to: "/dashboard" });
 
 ## Auth Guard (Layout)
 ```tsx
-// src/routes/_app.tsx
+// src/routes/_app.tsx: client-only, the landing page is server-rendered
 export const Route = createFileRoute("/_app")({
-  beforeLoad: async ({ context }) => {
-    if (!context.isAuthenticated) throw redirect({ to: "/" });
-  },
-  component: () => <Outlet />,
+  ssr: false,
+  component: AppLayoutRoute,
 });
+
+function AppLayoutRoute() {
+  return (
+    <>
+      <AuthLoading><FullPageLoader /></AuthLoading>
+      <Unauthenticated><RedirectToSignIn /></Unauthenticated>
+      <Authenticated><AuthenticatedApp /></Authenticated>
+    </>
+  );
+}
 ```
 
 ## Search Params
@@ -345,7 +353,7 @@ import { toast } from "sonner";
 
 // Auth
 import { useConvexAuth } from "convex/react";
-import { useAuth } from "@workos-inc/authkit-react";
+import { useAuth } from "@workos/authkit-tanstack-react-start/client";
 ```
 
 ## UI Components
@@ -385,75 +393,6 @@ function SearchPage() {
   return (
     <Input value={search} onChange={(e) => setSearch(e.target.value)} />
   );
-}
-```
-
-## Multiple Params
-```tsx
-import { useQueryStates } from "nuqs";
-import { searchPaginationParams } from "@/hooks";
-
-function UsersPage() {
-  const [state, setState] = useQueryStates(searchPaginationParams);
-
-  // state.q, state.page, state.pageSize
-  setState({ q: "john", page: 1 });
-}
-```
-
-## Convenience Hooks
-```tsx
-// Single search param
-const [search, setSearch] = useSearchParam();
-
-// Pagination with URL state
-const { page, pageSize, setPage, setPageSize } = usePaginationParams();
-
-// Combined search + pagination
-const { search, page, setSearch, setPage } = useSearchPagination();
-
-// Table state (search, pagination, sorting)
-const tableState = useTableParams();
-
-// Dialog open state in URL (for shareable links)
-const [isOpen, setIsOpen] = useDialogParam("editUser");
-
-// Tab state in URL
-const [tab, setTab] = useTabParam("view", ["list", "grid", "table"]);
-```
-
----
-
-# Enhanced Hooks
-
-## useEnhancedMutation
-```tsx
-import { useEnhancedMutation } from "@/hooks";
-
-function AddTodoForm() {
-  const { mutate, isLoading, error } = useEnhancedMutation(api.todos.add, {
-    successMessage: "Todo added!",
-    onSuccess: () => setInput(""),
-    // errorMessage: "Custom error",  // Optional override
-    // disableErrorToast: true,       // Disable auto toast
-  });
-
-  const handleSubmit = async () => {
-    await mutate({ text: input });
-  };
-}
-```
-
-## useEnhancedQuery
-```tsx
-import { useEnhancedQuery } from "@/hooks";
-
-function TodoList() {
-  const { data, isLoading, isError } = useEnhancedQuery(api.todos.listMine, {});
-
-  if (isLoading) return <Skeleton />;
-  if (isError) return <ErrorState />;
-  return <List items={data} />;
 }
 ```
 
@@ -508,7 +447,8 @@ src/mobile/
 ├── layouts/AppShell.tsx      # Bottom nav shell
 ├── pages/                    # Pure view components
 │   ├── Dashboard.tsx
-│   └── Todos.tsx
+│   ├── Prompts.tsx
+│   └── Tuning.tsx
 └── components/
     └── navigation/BottomNav.tsx
 ```
@@ -522,6 +462,4 @@ src/mobile/
 | `convex/lib/auth.ts` | Auth helpers (requireAuth, requireOwnership) |
 | `convex/lib/validation.ts` | Input validation helpers |
 | `convex/lib/constants.ts` | Backend constants |
-| `src/hooks/use-convex.ts` | Enhanced mutation/query hooks |
-| `src/hooks/use-url-state.ts` | nuqs URL state hooks |
 | `src/lib/constants.ts` | Frontend constants |
