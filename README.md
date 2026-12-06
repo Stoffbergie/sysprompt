@@ -49,7 +49,7 @@ Set these in the [Convex Dashboard](https://dashboard.convex.dev) â†’ Settings â
 - **Framework**: TanStack Start (React 19)
 - **Database**: Convex (real-time, serverless)
 - **Auth**: WorkOS AuthKit
-- **AI**: Vercel AI SDK + OpenRouter (access to Claude, GPT-4, Gemini, etc.)
+- **AI**: OpenRouter, called with `fetch` from the Convex functions
 - **UI**: shadcn/ui + Tailwind v4
 
 ## Scripts
