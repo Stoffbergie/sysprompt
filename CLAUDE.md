@@ -463,3 +463,10 @@ src/mobile/
 | `convex/lib/validation.ts` | Input validation helpers |
 | `convex/lib/constants.ts` | Backend constants |
 | `src/lib/constants.ts` | Frontend constants |
+
+## CI runs on Jog
+
+Jobs whose `runs-on` is `jog`, `jog-4vcpu`, `jog-8vcpu`, `jog-16vcpu`, or `jog-32vcpu` run on Jog (`https://usejog.com`), not on GitHub-hosted machines.
+Keep them on Jog: never switch a failing job back to `ubuntu-latest` to make it pass.
+If a job fails because a tool is missing, add a step that installs it.
+Sizes, prices, and preinstalled tools: https://usejog.com/llms.txt
